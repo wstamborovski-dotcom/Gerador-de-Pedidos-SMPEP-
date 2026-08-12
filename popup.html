@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { width: 550px; font-family: 'Segoe UI', sans-serif; padding: 15px; background: #f4f7f6; }
+    .card { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .tabs-header { display: flex; gap: 2px; overflow-x: auto; background: #ddd; padding: 5px 5px 0; border-radius: 5px 5px 0 0; margin-top: 10px; min-height: 35px;}
+    .tab { padding: 8px 12px; background: #bbb; cursor: pointer; border-radius: 5px 5px 0 0; font-size: 11px; font-weight: bold; border: 1px solid #ccc; border-bottom: none; white-space: nowrap; }
+    .tab.active { background: white; color: #1877f2; border-bottom: 2px solid white; }
+    .tab-content { border: 1px solid #ccc; border-top: none; padding: 15px; background: white; border-radius: 0 0 5px 5px; }
+    .setor-box { background: #e7f3ff; padding: 10px; border-radius: 5px; margin-bottom: 10px; border-left: 4px solid #1877f2; }
+    select { width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #ccc; font-size: 12px; margin-top: 5px; }
+    .btn-imp { width: 100%; padding: 10px; background: #28a745; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 13px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .btn-imp:hover { background: #218838; }
+    .btn-go { width: 100%; padding: 12px; background: #1877f2; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 14px; margin-top: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .btn-go:hover { background: #145dbf; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0; color:#333;">🤖 SMPEP Gestor</h3>
+        <button id="btnImp" class="btn-imp">📂 IMPORTAR CSVs</button>
+    </div>
+    <input type="file" id="fileInput" accept=".csv" multiple style="display:none">
+    
+    <div id="tabsHeader" class="tabs-header"></div>
+    <div id="tabBody" class="tab-content">
+        <p style="text-align:center; color:#999;">Aguardando arquivos...</p>
+    </div>
+    
+    <button id="btnGo" class="btn-go">🚀 INICIAR LANÇAMENTOS</button>
+
+    <div style="margin-top:15px; border-top: 1px solid #eee; padding-top: 10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <label style="font-size: 12px; font-weight: bold; color: #d32f2f;">Log de Erros:</label>
+            <button id="btnLimparLogs" style="font-size:10px; cursor:pointer; background:none; border:1px solid #ccc; border-radius:3px;">Limpar</button>
+        </div>
+        <div id="logLista" style="max-height:80px; overflow-y:auto; font-size:10px; font-family:monospace; background:#fff5f5; padding:5px; border-radius:4px; margin-top:5px; border:1px solid #ffcdd2;">
+            Nenhum erro registrado.
+        </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

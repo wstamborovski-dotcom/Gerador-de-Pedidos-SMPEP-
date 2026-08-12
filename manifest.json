@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "SMPEP PRO - Automação",
+  "version": "1.3",
+  "permissions": ["storage", "activeTab", "scripting", "power"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*/smpep/*"],
+      "js": ["content.js", "status.js", "nosleep.js"] 
+    }
+  ]
+}
